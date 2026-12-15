@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Three.js Engine Testbench</title>
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="stats">loading…</div>
+<button id="toggle">Controls</button>
+<div id="ui">
+<h3>Quality</h3>
+<div><button data-q="0">Low</button><button data-q="1">Med</button><button data-q="2">High</button></div>
+<label>Auto quality<span class="in" data-type="checkbox" data-id="auto" data-checked="1"></span></label>
+<h3>Systems</h3>
+<label>Fire<span class="in" data-type="checkbox" data-id="fire" data-checked="1"></span></label>
+<label>Water<span class="in" data-type="checkbox" data-id="water" data-checked="1"></span></label>
+<label>Grass<span class="in" data-type="checkbox" data-id="grass" data-checked="1"></span></label>
+<label>Cloth<span class="in" data-type="checkbox" data-id="cloth" data-checked="1"></span></label>
+<label>Shadows<span class="in" data-type="checkbox" data-id="shadows"></span></label>
+<h3>Wind</h3>
+<label>Strength<span class="in" data-type="range" data-id="wind" data-min="0" data-max="3" data-step="0.05" data-value="1"></span></label>
+<label>Direction<span class="in" data-type="range" data-id="windDir" data-min="0" data-max="6.28" data-step="0.05" data-value="0.6"></span></label>
+<h3>Weather</h3>
+<div><button data-w="clear">Clear</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button></div>
+<label>Fog<span class="in" data-type="range" data-id="fog" data-min="0" data-max="1" data-step="0.01" data-value="0.3"></span></label>
+<h3>Lighting</h3>
+<label>Time of day<span class="in" data-type="range" data-id="tod" data-min="0" data-max="24" data-step="0.05" data-value="10"></span></label>
+<label>Day cycle<span class="in" data-type="checkbox" data-id="cycle"></span></label>
+<h3>Objects</h3>
+<div><button id="box">+ Box</button><button id="ball">+ Ball</button><button id="boom">💥 Explode</button><button id="clear">Clear</button></div>
+<label>View distance<span class="in" data-type="range" data-id="view" data-min="80" data-max="600" data-step="10" data-value="300"></span></label>
+</div>
+<div id="help">Drag: look · WASD/arrows: move · Shift: fast · Click/tap ground: explosion · Space: spawn box</div>
+<div id="err"><div><h2>Couldn't load three.js</h2><p>Check your connection and reload.</p></div></div>
+<script>setTimeout(()=>{if(!window.__ok)document.getElementById('err').style.display='flex'},12000)</script>
+<script type="module" src="./src/main.js"></script></body></html>
